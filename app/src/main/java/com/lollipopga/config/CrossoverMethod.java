@@ -1,4 +1,4 @@
-package com.firestationga.config;
+package com.lollipopga.config;
 
 /**
  * Metode crossover untuk digunakan pada algoritma genetic algorithm

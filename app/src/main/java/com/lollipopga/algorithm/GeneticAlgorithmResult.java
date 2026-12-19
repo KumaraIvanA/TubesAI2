@@ -1,6 +1,6 @@
-package com.firestationga.algorithm;
+package com.lollipopga.algorithm;
 
-import com.firestationga.utility.Point;
+import com.lollipopga.utility.Point;
 
 /**
  * Kelas yang berisi hasil dari perjalanan <i>genetic algorithm</i>

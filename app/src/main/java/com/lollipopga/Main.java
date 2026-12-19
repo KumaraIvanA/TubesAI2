@@ -1,16 +1,16 @@
-package com.firestationga;
+package com.lollipopga;
 
 import java.util.Random;
 import java.util.Scanner;
 
-import com.firestationga.algorithm.Chromosome;
-import com.firestationga.algorithm.Environment;
-import com.firestationga.algorithm.GeneticAlgorithm;
-import com.firestationga.algorithm.GeneticAlgorithmResult;
-import com.firestationga.cli.CLIParser;
-import com.firestationga.cli.InvalidArgumentException;
-import com.firestationga.config.Options;
-import com.firestationga.utility.Map;
+import com.lollipopga.algorithm.Chromosome;
+import com.lollipopga.algorithm.Environment;
+import com.lollipopga.algorithm.GeneticAlgorithm;
+import com.lollipopga.algorithm.GeneticAlgorithmResult;
+import com.lollipopga.cli.CLIParser;
+import com.lollipopga.cli.InvalidArgumentException;
+import com.lollipopga.config.Options;
+import com.lollipopga.utility.Map;
 
 public class Main {
 	public static void main(String[] args) {

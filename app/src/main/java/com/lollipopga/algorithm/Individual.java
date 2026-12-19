@@ -1,11 +1,11 @@
-package com.firestationga.algorithm;
+package com.lollipopga.algorithm;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import com.firestationga.config.CrossoverMethod;
-import com.firestationga.config.MutationMethod;
-import com.firestationga.utility.DistanceMatrix;
+import com.lollipopga.config.CrossoverMethod;
+import com.lollipopga.config.MutationMethod;
+import com.lollipopga.utility.DistanceMatrix;
 
 /**
  * Kelas yang merepresentasikan sebuah individu dengan sebuah kromosom

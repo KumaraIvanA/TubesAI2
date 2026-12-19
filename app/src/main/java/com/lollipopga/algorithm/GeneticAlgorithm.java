@@ -1,9 +1,9 @@
-package com.firestationga.algorithm;
+package com.lollipopga.algorithm;
 
 import java.util.Arrays;
 import java.util.List;
 
-import com.firestationga.utility.Point;
+import com.lollipopga.utility.Point;
 
 /**
  * Kelas yang berfungsi untuk menjalankan <i>genetic algorithm</i>

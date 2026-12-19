@@ -1,4 +1,4 @@
-package com.firestationga.utility;
+package com.lollipopga.utility;
 
 /**
  * Kelas yang menyimpan sebuah titik dengan baris dan kolom

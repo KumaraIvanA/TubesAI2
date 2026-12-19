@@ -1,4 +1,4 @@
-package com.firestationga.config;
+package com.lollipopga.config;
 
 /**
  * Tipe kromosom untuk digunakan pada genetic algorithm 

@@ -1,4 +1,4 @@
-package com.firestationga.config;
+package com.lollipopga.config;
 
 /**
  * Metode mutasi untuk digunakan pada genetic <i>algorithm</i>

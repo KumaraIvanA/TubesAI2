@@ -1,4 +1,4 @@
-package com.firestationga.config;
+package com.lollipopga.config;
 
 import java.nio.file.Path;
 

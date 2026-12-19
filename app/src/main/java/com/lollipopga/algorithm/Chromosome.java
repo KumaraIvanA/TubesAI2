@@ -1,4 +1,4 @@
-package com.firestationga.algorithm;
+package com.lollipopga.algorithm;
 
 public abstract class Chromosome<C extends Chromosome<C>> {
 	public abstract C[] crossoverSingle(C other);

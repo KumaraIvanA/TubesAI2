@@ -1,4 +1,4 @@
-package com.firestationga.cli;
+package com.lollipopga.cli;
 
 /**
  * Exception yang menandakan adanya argumen CLI yang ilegal.

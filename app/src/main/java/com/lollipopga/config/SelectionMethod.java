@@ -1,4 +1,4 @@
-package com.firestationga.config;
+package com.lollipopga.config;
 
 /**
  * Metode seleksi untuk digunakan pada <i>genetic algorithm</i>

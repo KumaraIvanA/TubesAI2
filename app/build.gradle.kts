@@ -34,16 +34,16 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "com.firestationga.Main"
+    mainClass = "com.lollipopga.Main"
 }
 
 
 tasks.jar {
-    archiveFileName.set("fsga.jar")
+    archiveFileName.set("lollipopga.jar")
 	destinationDirectory.set(rootProject.layout.projectDirectory)
 
     manifest {
-        attributes["Main-Class"] = "com.firestationga.Main"
+        attributes["Main-Class"] = "com.lollipopga.Main"
     }
 }
 

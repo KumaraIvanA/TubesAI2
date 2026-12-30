@@ -8,11 +8,11 @@ import com.lollipopga.utility.Point;
  * @author Kumara Ivan Anuraga
  */
 public class GeneticAlgorithmResult {
-	private Point[] fireStations;
+	private Point[] lollipop;
 	private double cost;
 	
-	public GeneticAlgorithmResult(Point[] fireStations, double cost) {
-		this.fireStations = fireStations;
+	public GeneticAlgorithmResult(Point[] lollipop, double cost) {
+		this.lollipop = lollipop;
 		this.cost = cost;
 	}
 
@@ -24,10 +24,10 @@ public class GeneticAlgorithmResult {
 	public String toString() {
 		StringBuilder str = new StringBuilder();
 
-		str.append(fireStations.length)
+		str.append(lollipop.length)
 			.append(' ')
 			.append(String.format("%.5f", cost));
-		for (Point p : fireStations) {
+		for (Point p : lollipop) {
 			str.append('\n')
 				.append(p.r)
 				.append(' ')

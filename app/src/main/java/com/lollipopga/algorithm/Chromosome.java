@@ -5,5 +5,5 @@ public abstract class Chromosome<C extends Chromosome<C>> {
 	public abstract C[] crossoverUniform(C other);
 	public abstract C mutateRandom();
 	public abstract C mutateLocal();
-	public abstract int[] decode();
+	public abstract char[] decode();
 }

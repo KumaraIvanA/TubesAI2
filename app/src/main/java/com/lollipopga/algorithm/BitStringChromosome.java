@@ -10,9 +10,12 @@ import java.util.Collections;
  * @author Kumara Ivan Anuraga
  */
 public class BitStringChromosome extends Chromosome<BitStringChromosome> {
-	private boolean[] bitString;
+	private char[] bitString;
 	private Environment env;
+	//INI KYNYA PERLU BIKIN KAYA 
+	// FINAL CHAR [] ALLELES = {isi arraynya boleh apa aja}
 
+	//INI DIBENERIN SAMA FELICE
 	public void print() {
 		for (boolean b : bitString) {
 			System.out.print(b ? 1 : 0);
@@ -20,7 +23,7 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		System.out.println();
 	}
 
-	public BitStringChromosome(boolean[] bitString, Environment env) {
+	public BitStringChromosome(char[] bitString, Environment env) {
 		this.bitString = bitString;
 		this.env = env;
 	}
@@ -33,13 +36,14 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 
 		Collections.shuffle(indexes, env.random());
 
-		this.bitString = new boolean[env.map().getNEmptyCells()];
+		this.bitString = new char[env.map().getNEmptyCells()];
 		this.env = env;
 		for (int i = 0; i < env.nFireStations(); i++) {
 			bitString[indexes.get(i)] = true;
 		}
 	}
 
+	//INI DIBENERIN SAMA SASA
 	public BitStringChromosome[] crossoverSingle(BitStringChromosome other) {
 		int cutoff = env.random().nextInt(bitString.length);
 
@@ -64,6 +68,7 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return childrens;
 	}
 
+	//INI DIBENERIN SAMA FELICE
 	public BitStringChromosome[] crossoverUniform(BitStringChromosome other) {
 		boolean[] childBits1 = new boolean[bitString.length];
 		boolean[] childBits2 = new boolean[bitString.length];
@@ -87,7 +92,8 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return childrens;
 	}
 
-	public BitStringChromosome mutateRandom() {
+	//INI DIBENERIN SAMA FELICE
+	public BitStringChromosome mutateType1() {
 		// Return awal jika semua petak berisi FS.
 		if (bitString.length == env.nFireStations()) {
 			return new BitStringChromosome(bitString, env);
@@ -119,7 +125,8 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return new BitStringChromosome(newBitString, env);
 	}
 
-	public BitStringChromosome mutateLocal() {
+	//INI DIBENERIN SAMA SASA
+	public BitStringChromosome mutateType2() {
 		// Return awal jika semua petak berisi FS.
 		if (bitString.length == env.nFireStations()) {
 			return new BitStringChromosome(bitString, env);
@@ -158,7 +165,8 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return new BitStringChromosome(bitString, env);
 	}
 
-	public int[] decode() {
+	//INI DIBENERIN SAMA SASA
+	public char[] decode() {
 		int[] result = new int[env.nFireStations()];
 
 		int resultCounter = 0;
@@ -172,32 +180,33 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return result;
 	}
 
-	private void repair(boolean[] bits) {
-		int ones = 0;
-		for (boolean bit : bits) {
-			if (bit) {
-				ones++;
-			}
-		}
+	//INI DIKOMEN DULU AWALNYA INI BUAT BENERIN ISI ARRAY KALAU GA SESUAI SAMA ATURAN GAMESNYA (TP INI MASIH VERSI FIRESTATION)
+	// private void repair(boolean[] bits) {
+	// 	int ones = 0;
+	// 	for (boolean bit : bits) {
+	// 		if (bit) {
+	// 			ones++;
+	// 		}
+	// 	}
 
-		while (ones > env.nFireStations()) {
-			int i = env.random().nextInt(bits.length);
-			if (bits[i]) {
-				bits[i] = false;
-				ones--;
-			}
-		}
+	// 	while (ones > env.nFireStations()) {
+	// 		int i = env.random().nextInt(bits.length);
+	// 		if (bits[i]) {
+	// 			bits[i] = false;
+	// 			ones--;
+	// 		}
+	// 	}
 
-		while (ones < env.nFireStations()) {
-			int i = env.random().nextInt(bits.length);
-			if (!bits[i]) {
-				bits[i] = true;
-				ones++;
-			}
-		}
-	}
+	// 	while (ones < env.nFireStations()) {
+	// 		int i = env.random().nextInt(bits.length);
+	// 		if (!bits[i]) {
+	// 			bits[i] = true;
+	// 			ones++;
+	// 		}
+	// 	}
+	// }
 
-	public boolean[] getBitString() {
+	public char[] getBitString() {
 		return bitString;
 	}
 

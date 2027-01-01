@@ -39,26 +39,35 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		}
 	}
 
-	//INI DIBENERIN SAMA SASA
 	public BitStringChromosome[] crossoverSingle(BitStringChromosome other) {
-		int cutoff = env.random().nextInt(bitString.length);
-
-		boolean[] childBits1 = new boolean[bitString.length];
-		boolean[] childBits2 = new boolean[bitString.length];
-		for (int i = 0; i < cutoff; i++) {
-			childBits1[i] = bitString[i];
-			childBits2[i] = other.getBitString()[i];
+		// Menentukan titik potong jika kromosom tidak kosong
+		int cutoff = 0;
+		if (bitString.length > 0) {
+			cutoff = env.random().nextInt(bitString.length);
 		}
 
+		// Membuat array untuk dua anak
+		char[] childBits1 = new char[bitString.length];
+		char[] childBits2 = new char[bitString.length];
+
+		// Sebelum titik potong, anak pertama mendapat gen induk pertama
+		// dan anak kedua mendapat gen induk kedua
+		for (int i = 0; i < cutoff; i++) {
+			childBits1[i] = bitString[i];
+			childBits2[i] = other.bitString[i];
+		}
+
+		// Mulai dari titik potong, anak pertama mendapat gen induk kedua
+		// dan anak kedua mendapat gen induk pertama
 		for (int i = cutoff; i < bitString.length; i++) {
-			childBits1[i] = other.getBitString()[i];
+			childBits1[i] = other.bitString[i];
 			childBits2[i] = bitString[i];
 		}
 
-		repair(childBits1);
-		repair(childBits2);
-
+		// Array untuk menyimpan dua kromosom anak baru
 		BitStringChromosome[] childrens = new BitStringChromosome[2];
+
+		// Bungkus setiap anak menjadi kromosom dan masukkan ke dalam array
 		childrens[0] = new BitStringChromosome(childBits1, env);
 		childrens[1] = new BitStringChromosome(childBits2, env);
 		return childrens;
@@ -119,57 +128,63 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return new BitStringChromosome(newBitString, env);
 	}
 
-	//INI DIBENERIN SAMA SASA
 	public BitStringChromosome mutateType2() {
-		// Return awal jika semua petak berisi FS.
-		if (bitString.length == env.nFireStations()) {
-			return new BitStringChromosome(bitString, env);
-		}
+		// Buat salinan dari kromosom asli
+		char[] newBitString = bitString.clone();
+		char[][] map = env.map().getMap();
 
-		List<Integer> froms = new ArrayList<Integer>();
-		for (int i = 0; i < bitString.length; i++) {
-			if (bitString[i]) {
-				froms.add(i);
+		// Menyimpan indeks gen yang masih kosong
+		List<Integer> kandidat = new ArrayList<Integer>();
+		for (int i = 0; i < newBitString.length; i++) {
+			if (newBitString[i] == '.') {
+				kandidat.add(i);
 			}
 		}
 
-		Collections.shuffle(froms, env.random());
+		// Mengacak urutan kandidat mutasi
+		Collections.shuffle(kandidat, env.random());
 
-		for (int from : froms) {
-			int direction = env.random().nextBoolean() ? 1 : -1;
-			int[] tos = { from + direction, from - direction };
+		for (int idx : kandidat) {
+			// Mencari posisi baris dan kolom pada peta
+			int posisi = env.map().getEmptyCells().get(idx);
+			int r = posisi / env.map().getCols();
+			int c = posisi % env.map().getCols();
 
-			for (int to : tos) {
-				if (to < 0 || to >= bitString.length) {
-					continue;
-				}
-
-				if (bitString[to]) {
-					continue;
-				}
-
-				boolean[] newBitString = bitString.clone();
-				newBitString[from] = false;
-				newBitString[to] = true;
-
-				return new BitStringChromosome(newBitString, env);
+			// Jika terdapat lingkaran di atas atau bawah
+			if ((r > 0 && map[r-1][c] == 'c') ||
+				(r < map.length-1 && map[r+1][c] == 'c')) {
+				newBitString[idx] = 'v';
 			}
+			// Jika terdapat lingkaran di kiri atau kanan
+			else if ((c > 0 && map[r][c-1] == 'c') ||
+					 (c < map[0].length-1 && map[r][c+1] == 'c')) {
+				newBitString[idx] = 'h';
+			}
+			// Jika terdapat batang vertikal di atas atau bawah
+			else if ((r > 0 && map[r-1][c] == 'v') ||
+					 (r < map.length-1 && map[r+1][c] == 'v')) {
+				newBitString[idx] = 'c';
+			}
+			// Jika terdapat batang horizontal di kiri atau kanan
+			else if ((c > 0 && map[r][c-1] == 'h') ||
+					 (c < map[0].length-1 && map[r][c+1] == 'h')) {
+				newBitString[idx] = 'c';
+			}
+			// Jika tidak ada tetangga yang sesuai, cek kandidat berikutnya
+			else {
+				continue;
+			}
+
+			return new BitStringChromosome(newBitString, env);
 		}
 
-		return new BitStringChromosome(bitString, env);
+		// Jika tidak ada kandidat yang sesuai, kromosom tetap sama
+		return new BitStringChromosome(newBitString, env);
 	}
 
-	//INI DIBENERIN SAMA SASA
 	public char[] decode() {
-		int[] result = new int[env.nFireStations()];
-
-		int resultCounter = 0;
-		for (int i = 0; i < bitString.length; i++) {
-			if (bitString[i]) {
-				result[resultCounter] = i;
-				resultCounter++;
-			}
-		}
+		// Membuat salinan kromosom sebagai hasil solusi
+		char[] result = bitString.clone();
 
 		return result;
 	}

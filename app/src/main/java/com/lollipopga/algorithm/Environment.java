@@ -25,6 +25,5 @@ public record Environment(
 		double pmutation,
 		double pelitism,
 		Random random,
-		Map map,
-		int nFireStations) {
+		Map map) {
 }

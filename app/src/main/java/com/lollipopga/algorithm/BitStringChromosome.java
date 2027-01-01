@@ -174,32 +174,6 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return result;
 	}
 
-	//INI DIKOMEN DULU AWALNYA INI BUAT BENERIN ISI ARRAY KALAU GA SESUAI SAMA ATURAN GAMESNYA (TP INI MASIH VERSI FIRESTATION)
-	// private void repair(boolean[] bits) {
-	// 	int ones = 0;
-	// 	for (boolean bit : bits) {
-	// 		if (bit) {
-	// 			ones++;
-	// 		}
-	// 	}
-
-	// 	while (ones > env.nFireStations()) {
-	// 		int i = env.random().nextInt(bits.length);
-	// 		if (bits[i]) {
-	// 			bits[i] = false;
-	// 			ones--;
-	// 		}
-	// 	}
-
-	// 	while (ones < env.nFireStations()) {
-	// 		int i = env.random().nextInt(bits.length);
-	// 		if (!bits[i]) {
-	// 			bits[i] = true;
-	// 			ones++;
-	// 		}
-	// 	}
-	// }
-
 	public char[] getBitString() {
 		return bitString;
 	}

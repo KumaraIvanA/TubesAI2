@@ -26,12 +26,13 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 			Population<C> newPopulation = population.getNewPopulationWithElit();
 
 			while (!newPopulation.isFull()) {
+				// Pilih 2 parent
+				List<Individual<C>> parents = population.selectParents();
+				Individual<C> parent1 = parents.get(0);
+				Individual<C> parent2 = parents.get(1);
+
 				// kalau probabilitas masuk untuk dilakukan crossover
 				if (env.random().nextDouble() < env.pcrossover()) {
-					// pilih 2 parent untuk membuat individu baru
-					List<Individual<C>> parents = population.selectParents();
-					Individual<C> parent1 = parents.get(0);
-					Individual<C> parent2 = parents.get(1);
 					List<Individual<C>> childrens = parent1.crossover(parent2, env.crossoverMethod());
 
 					// kalau probabilitas masuk untuk dilakukan mutasi untuk anak pertama
@@ -47,7 +48,10 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 					// tambahkan individu ke populasi baru
 					newPopulation.addIndividual(childrens.get(0));
 					newPopulation.addIndividual(childrens.get(1));
-
+				} else {
+					// Kalau tidak dilakukan crossover, masukkan kedua parent langsung ke populasi baru
+					newPopulation.addIndividual(parent1);
+					newPopulation.addIndividual(parent2);
 				}
 			}
 

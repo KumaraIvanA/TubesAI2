@@ -12,13 +12,13 @@ import java.util.Collections;
 public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 	private char[] bitString;
 	private Environment env;
-	//INI KYNYA PERLU BIKIN KAYA 
-	// FINAL CHAR [] ALLELES = {isi arraynya boleh apa aja}
+	// daftar elemen yang dapat dimasukkan ke dalam array bitString, bisa berupa kosong, garis horizontal,garis vertikal, atau bulat
+	private static final char[] ALLEL = {'.','h','v','c'};
 
-	//INI DIBENERIN SAMA FELICE
+	//untuk mencetak isi kromosom
 	public void print() {
-		for (boolean b : bitString) {
-			System.out.print(b ? 1 : 0);
+		for (char b : bitString) {
+			System.out.print(b);
 		}
 		System.out.println();
 	}
@@ -28,18 +28,14 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		this.env = env;
 	}
 
+	//Buat individu awal secara acak
 	public BitStringChromosome(Environment env) {
-		List<Integer> indexes = new ArrayList<Integer>();
-		for (int i = 0; i < env.map().getNEmptyCells(); i++) {
-			indexes.add(i);
-		}
-
-		Collections.shuffle(indexes, env.random());
-
+		//panjang kromosom = banyak sel kosong pada peta
 		this.bitString = new char[env.map().getNEmptyCells()];
 		this.env = env;
-		for (int i = 0; i < env.nFireStations(); i++) {
-			bitString[indexes.get(i)] = true;
+		//setiap sel akan diisi dengan satu elemen acak dari ALLEL
+		for (int i = 0; i < bitString.length; i++) {
+			bitString[i] = ALLEL[env.random().nextInt(ALLEL.length)];
 		}
 	}
 
@@ -68,59 +64,57 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 		return childrens;
 	}
 
-	//INI DIBENERIN SAMA FELICE
 	public BitStringChromosome[] crossoverUniform(BitStringChromosome other) {
-		boolean[] childBits1 = new boolean[bitString.length];
-		boolean[] childBits2 = new boolean[bitString.length];
+		// Membuat array untuk dua anak 
+		char[] childBits1 = new char[bitString.length];
+		char[] childBits2 = new char[bitString.length];
 
 		for (int i = 0; i < bitString.length; i++) {
+			//Secara acak tentukan induk mana yang akan memberikan gen untuk anak pertama dan anak kedua
 			if (env.random().nextBoolean()) {
 				childBits1[i] = bitString[i];
 				childBits2[i] = other.bitString[i];
-			} else {
+			} 
+			//Hanya menukar gen induk yang akan didapatkan oleh anak
+			//Misal anak 1 jadi mendapat gen induk kedua, dan anak 2 jadi mendapat gen induk pertama
+			else {
 				childBits1[i] = other.bitString[i];
 				childBits2[i] = bitString[i];
 			}
 		}
 
-		repair(childBits1);
-		repair(childBits2);
-
+		//Array untuk menyimpan dua kromosom anak baru
 		BitStringChromosome[] childrens = new BitStringChromosome[2];
+
+		//Bungkus setiap anak menjadi kromosom dan dimasukkan ke dalam array 
 		childrens[0] = new BitStringChromosome(childBits1, env);
 		childrens[1] = new BitStringChromosome(childBits2, env);
 		return childrens;
 	}
 
-	//INI DIBENERIN SAMA FELICE
 	public BitStringChromosome mutateType1() {
-		// Return awal jika semua petak berisi FS.
-		if (bitString.length == env.nFireStations()) {
-			return new BitStringChromosome(bitString, env);
+		//Buat salinan dari kromosom asli 
+		char[] newBitString = bitString.clone();
+
+		// Kalau peta tidak memiliki sel kosong, sehingga panjang kromosom 0  
+		if (newBitString.length == 0) {
+			return new BitStringChromosome(newBitString, env);
 		}
 
-		List<Integer> chosenIndexes = new ArrayList<Integer>();
-		List<Integer> emptyIndexes = new ArrayList<Integer>();
-		for (int i = 0; i < bitString.length; i++) {
-			if (bitString[i]) {
-				chosenIndexes.add(i);
-			} else {
-				emptyIndexes.add(i);
+		//Pilih 1 sel acak untuk dilakukan mutasi 
+		int idx = env.random().nextInt(newBitString.length);
+
+		//Untuk mengambil elemen2 yang dapat menjadi pilihan mutasi
+		List<Character> pilihanElemen = new ArrayList<Character>();
+		for (char a : ALLEL) {
+			//Ambil elemen-elemen yang berbeda dari elemen lama yang akan di mutasi 
+			if (a != newBitString[idx]) {
+				pilihanElemen.add(a);
 			}
 		}
 
-		// Pilih petak yang berisi FS
-		int chosenIndex = env.random().nextInt(chosenIndexes.size());
-		int from = chosenIndexes.get(chosenIndex);
-
-		// Pilih petak yang tidak berisi FS
-		int emptyIndex = env.random().nextInt(emptyIndexes.size());
-		int to = emptyIndexes.get(emptyIndex);
-
-		// Buat array duplikat dan tukar FS
-		boolean[] newBitString = bitString.clone();
-		newBitString[from] = false;
-		newBitString[to] = true;
+		//ganti isi elemen lama dengan elemen baru secara acak berdasarkan daftar yang tadi sudah dibuat
+		newBitString[idx] = pilihanElemen.get(env.random().nextInt(pilihanElemen.size()));
 
 		return new BitStringChromosome(newBitString, env);
 	}

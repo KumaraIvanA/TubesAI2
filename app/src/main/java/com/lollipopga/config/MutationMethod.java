@@ -6,6 +6,6 @@ package com.lollipopga.config;
  * @author Kumara Ivan Anuraga
  */
 public enum MutationMethod {
-	RANDOM,
-	LOCAL
+	TYPE1,
+	TYPE2
 }

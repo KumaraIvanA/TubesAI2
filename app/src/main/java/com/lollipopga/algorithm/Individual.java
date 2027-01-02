@@ -52,26 +52,23 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 		return newIndividuals;
 	}
 
-	// TODO
 	public void mutate(MutationMethod mutationMethod) {
-		// switch (mutationMethod) {
-		// 	case LOCAL:
-		// 		this.chromosome = chromosome.mutateLocal();
-		// 		break;
-		// 	case RANDOM:
-		// 		this.chromosome = chromosome.mutateRandom();
-		// 		break;
-		// 	default:
-		// 		throw new IllegalArgumentException(
-		// 				String.format("Unknown mutation method: %s", mutationMethod.toString()));
-		// }
+		switch (mutationMethod) {
+			case TYPE1:
+				this.chromosome = chromosome.mutateType1();
+				break;
+			case TYPE2:
+				this.chromosome = chromosome.mutateType2();
+				break;
+			default:
+				throw new IllegalArgumentException(
+						String.format("Unknown mutation method: %s", mutationMethod.toString()));
+		}
 	}
 
-	// TODO
 	private void setFitness() {
-		// int[] fireStations = chromosome.decode();
-		// this.cost = DistanceMatrix.calculateCost(fireStations, env.map().getDistanceMatrix());
-		// this.fitness = 1.0 / (1.0 + cost);
+		Game game = new Game(env.map(), chromosome);
+		this.fitness = game.countFitness();
 	}
 
 	@Override

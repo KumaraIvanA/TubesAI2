@@ -14,6 +14,8 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 	private long startTime;
 	private long endTime;
 
+	private static final double STAGNANT_CUTOFF = 0.25;
+
 	public GeneticAlgorithm(Environment env) {
 		this.env = env;
 		this.population = new Population<>(env);
@@ -22,7 +24,12 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 
 	public GeneticAlgorithmResult run() {
 		startTime = System.currentTimeMillis();
+
+		double bestFitness = Double.MIN_VALUE;
+		int stagnationCounter = 0;
+
 		for (generation = 1; generation < env.generations(); generation++) {
+
 			// buat populasi baru
 			Population<C> newPopulation = population.getNewPopulationWithElit();
 
@@ -50,9 +57,22 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 					newPopulation.addIndividual(childrens.get(0));
 					newPopulation.addIndividual(childrens.get(1));
 				} else {
-					// Kalau tidak dilakukan crossover, masukkan kedua parent langsung ke populasi baru
+					// Kalau tidak dilakukan crossover, masukkan kedua parent langsung ke populasi
+					// baru
 					newPopulation.addIndividual(parent1);
 					newPopulation.addIndividual(parent2);
+				}
+
+				double currentBestFitness = population.getBestIndividual().getFitness();
+				if (currentBestFitness <= bestFitness) {
+					stagnationCounter++;
+				} else {
+					stagnationCounter = 0;
+					bestFitness = currentBestFitness;
+				}
+
+				if (stagnationCounter >= env.generations() * STAGNANT_CUTOFF) {
+					break;
 				}
 			}
 

@@ -3,8 +3,6 @@ package com.lollipopga.algorithm;
 import com.lollipopga.utility.Map;
 
 public class Game {
-    private Map initialCondition;
-    private Chromosome solutionChromosome;
     private char[] solution;
     private char[][] mapSolution;
     private int[][] numberedLollipop;
@@ -12,8 +10,6 @@ public class Game {
     private int column;
 
     public Game(Map initialCondition, Chromosome solutionChromosome) {
-        this.initialCondition = initialCondition;
-        this.solutionChromosome = solutionChromosome;
         this.solution = solutionChromosome.decode();
         this.mapSolution = initialCondition.getMap();
         this.row = mapSolution.length;
@@ -226,6 +222,7 @@ public class Game {
         //ambil dari merge map
         //H(s)=100(Neighbor + Same + NotLollipop) + Lollipop
 
+		numberedLollipop = numberingLollipop();
         int Neighbor = countNeighbor(); //jumlah tetangga
         int Same = countSame(); //jumlah yang sama 
         int Notlollipop = countNotLollipop(); //yang angkanya -1

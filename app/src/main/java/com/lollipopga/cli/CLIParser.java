@@ -24,7 +24,7 @@ public class CLIParser {
 			"  --selection <type>         The selection method to use (\"roulette\" or \"rank\") (default: roulette)\n"
 			+
 			"  --crossover <method>       The crossover method to use (\"single\" or \"uniform\") (default: single)\n" +
-			"  --mutation <method>        The mutation method to use (\"local\" or \"random\") (default: random)\n" +
+			"  --mutation <method>        The mutation method to use (\"type1\" or \"type2\") (default: type1)\n" +
 			"  --population <number>      The max population size (default: 100)\n" +
 			"  --generations <number>     The generation amount (default: 100)\n" +
 			"  --pcrossover <number>      The crossover probability (default: 0.8)\n" +
@@ -62,7 +62,7 @@ public class CLIParser {
 		ChromosomeType chromosomeType = ChromosomeType.BITSTRING;
 		SelectionMethod selectionMethod = SelectionMethod.ROULETTE;
 		CrossoverMethod crossoverMethod = CrossoverMethod.SINGLE;
-		MutationMethod mutationMethod = MutationMethod.LOCAL;
+		MutationMethod mutationMethod = MutationMethod.TYPE1;
 		int population = 100;
 		int generations = 100;
 		double pcrossover = 0.8;

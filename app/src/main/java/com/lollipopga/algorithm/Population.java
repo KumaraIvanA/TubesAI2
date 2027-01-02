@@ -34,6 +34,8 @@ public class Population<C extends Chromosome<C>> {
 	}
 
 	public Population<C> getNewPopulationWithElit() {
+		population.sort((individual1, individual2) -> individual1.compareTo(individual2));
+
 		Population<C> newPopulation = new Population<C>(env);
 		int n = (int) (env.pelitism() * env.maxPopulationSize());
 		for (int i = 0; i < n; i++) {
@@ -56,7 +58,7 @@ public class Population<C extends Chromosome<C>> {
 		population.sort((individual1, individual2) -> individual1.compareTo(individual2));
 
 		// hitung keseluruhan fitness populasi
-		long sumfitness = 0;
+		double sumfitness = 0;
 		for (Individual<C> i : population) {
 			sumfitness += i.getFitness();
 		}
@@ -91,7 +93,7 @@ public class Population<C extends Chromosome<C>> {
 		double rankSum = (double) (1 + population.size()) * population.size() / 2;
 		double[] parentProbability = new double[population.size()];
 		for (int i = 0; i < population.size(); i++) {
-			parentProbability[i] = (1.0 + i) / rankSum;
+			parentProbability[i] = (population.size() - i) / rankSum;
 		}
 
 		List<Individual<C>> parents = new ArrayList<Individual<C>>();

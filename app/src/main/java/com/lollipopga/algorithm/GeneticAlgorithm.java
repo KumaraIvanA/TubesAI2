@@ -14,7 +14,7 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 	private long startTime;
 	private long endTime;
 
-	private static final double STAGNANT_CUTOFF = 0.25;
+	private static final double STAGNANT_CUTOFF = 0.50;
 
 	public GeneticAlgorithm(Environment env) {
 		this.env = env;
@@ -28,7 +28,7 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 		double bestFitness = Double.MIN_VALUE;
 		int stagnationCounter = 0;
 
-		for (generation = 1; generation < env.generations(); generation++) {
+		for (generation = 0; generation < env.generations(); generation++) {
 
 			// buat populasi baru
 			Population<C> newPopulation = population.getNewPopulationWithElit();
@@ -71,9 +71,9 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 					bestFitness = currentBestFitness;
 				}
 
-				if (stagnationCounter >= env.generations() * STAGNANT_CUTOFF) {
-					break;
-				}
+				// if (stagnationCounter >= env.generations() * STAGNANT_CUTOFF) {
+				// 	break;
+				// }
 			}
 
 			population = newPopulation;

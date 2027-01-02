@@ -15,14 +15,6 @@ public class BitStringChromosome extends Chromosome<BitStringChromosome> {
 	// daftar elemen yang dapat dimasukkan ke dalam array bitString, bisa berupa kosong, garis horizontal,garis vertikal, atau bulat
 	private static final char[] ALLEL = {'.','h','v','c'};
 
-	//untuk mencetak isi kromosom
-	public void print() {
-		for (char b : bitString) {
-			System.out.print(b);
-		}
-		System.out.println();
-	}
-
 	public BitStringChromosome(char[] bitString, Environment env) {
 		this.bitString = bitString;
 		this.env = env;

@@ -70,7 +70,6 @@ public class Main {
 			// Membaca peta
 			char[][] mapArray;
 			try (Scanner sc = new Scanner(options.filepath())) { // membaca file
-				System.out.println(options.filepath());
 				int rows = sc.nextInt(); // membaca banyaknya baris
 				int cols = sc.nextInt(); // membaca banyaknya kolom
 
@@ -117,8 +116,8 @@ public class Main {
 						options.pelitism(),
 						new Random(seeds[i]),
 						map);
-
 				results[i] = runGA(env);
+
 				timeAvg += results[i].time();
 				generationAvg += results[i].generations();
 				costAvg += results[i].cost();
@@ -140,9 +139,9 @@ public class Main {
 				}
 
 				System.out.printf("Averages out of %d runs:\n", runs);
-				System.out.printf("  time: %.5f", timeAvg);
-				System.out.printf("  generations: %.5f", generationAvg);
-				System.out.printf("  cost: %.5f", costAvg);
+				System.out.printf("  time: %.5f\n", timeAvg);
+				System.out.printf("  generations: %.5f\n", generationAvg);
+				System.out.printf("  cost: %.5f\n", costAvg);
 				return;
 			}
 

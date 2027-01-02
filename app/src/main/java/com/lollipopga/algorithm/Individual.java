@@ -64,11 +64,13 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 				throw new IllegalArgumentException(
 						String.format("Unknown mutation method: %s", mutationMethod.toString()));
 		}
+		this.setFitness();
 	}
 
 	private void setFitness() {
 		Game game = new Game(env.map(), chromosome);
-		this.fitness = game.countFitness();
+		this.cost = game.countHeuristic();
+		this.fitness = 1.0 / (cost + 1.0);
 	}
 
 	@Override

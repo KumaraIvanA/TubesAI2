@@ -6,6 +6,6 @@ package com.lollipopga.config;
  * @author Kumara Ivan Anuraga
  */
 public enum CrossoverMethod {
-	ONE_POINT,
+	SINGLE,
 	UNIFORM
 }

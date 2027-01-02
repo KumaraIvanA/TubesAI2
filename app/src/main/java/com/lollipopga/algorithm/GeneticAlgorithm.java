@@ -1,9 +1,6 @@
 package com.lollipopga.algorithm;
 
-import java.util.Arrays;
 import java.util.List;
-
-import com.lollipopga.utility.Point;
 
 /**
  * Kelas yang berfungsi untuk menjalankan <i>genetic algorithm</i>
@@ -13,6 +10,9 @@ import com.lollipopga.utility.Point;
 public class GeneticAlgorithm<C extends Chromosome<C>> {
 	private Environment env;
 	private Population<C> population;
+	private long generation;
+	private long startTime;
+	private long endTime;
 
 	public GeneticAlgorithm(Environment env) {
 		this.env = env;
@@ -21,7 +21,8 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 	}
 
 	public GeneticAlgorithmResult run() {
-		for (int generation = 1; generation < env.generations(); generation++) {
+		startTime = System.currentTimeMillis();
+		for (generation = 1; generation < env.generations(); generation++) {
 			// buat populasi baru
 			Population<C> newPopulation = population.getNewPopulationWithElit();
 
@@ -59,9 +60,7 @@ public class GeneticAlgorithm<C extends Chromosome<C>> {
 		}
 
 		Individual<C> bestIndividual = population.getBestIndividual();
-		Point[] fireStations = Arrays.stream(bestIndividual.getFireStations())
-				.mapToObj(cell -> env.map().cellToPoint(cell))
-				.toArray(Point[]::new);
-		return new GeneticAlgorithmResult(fireStations, bestIndividual.getCost());
+		endTime = System.currentTimeMillis();
+		return new GeneticAlgorithmResult(endTime - startTime, generation, bestIndividual.getCost());
 	}
 }

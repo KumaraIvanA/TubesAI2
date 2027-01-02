@@ -228,7 +228,7 @@ public class Game {
 
         int Neighbor = countNeighbor(); //jumlah tetangga
         int Same = countSame(); //jumlah yang sama 
-        int Notlollipop = countSingle(); //yang angkanya -1
+        int Notlollipop = countNotLollipop(); //yang angkanya -1
         int lollipop = countLollipop(); //jumlah lollipop
 
         //rumus heuristic

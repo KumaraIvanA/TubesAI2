@@ -7,8 +7,8 @@
 
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
-	java
-    application
+	id("java")
+    id("application")
 	id("org.graalvm.buildtools.native") version "0.10.1"
 }
 
@@ -23,6 +23,7 @@ dependencies {
 
     // This dependency is used by the application.
     implementation(libs.guava)
+    implementation("de.siegmar:fastcsv:4.4.1")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

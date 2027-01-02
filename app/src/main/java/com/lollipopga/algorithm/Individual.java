@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.lollipopga.config.CrossoverMethod;
 import com.lollipopga.config.MutationMethod;
-import com.lollipopga.utility.DistanceMatrix;
 
 /**
  * Kelas yang merepresentasikan sebuah individu dengan sebuah kromosom
@@ -28,8 +27,6 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 		switch (env.chromosomeType()) {
 			case BITSTRING:
 				return (Individual<C>) new Individual<BitStringChromosome>(new BitStringChromosome(env), env);
-			case INTEGER:
-				return (Individual<C>) new Individual<IntegerChromosome>(new IntegerChromosome(env), env);
 			default:
 				return null;
 		}
@@ -38,7 +35,7 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 	public List<Individual<C>> crossover(Individual<C> other, CrossoverMethod crossoverMethod) {
 		C[] childrens;
 		switch (crossoverMethod) {
-			case ONE_POINT:
+			case SINGLE:
 				childrens = chromosome.crossoverSingle(other.chromosome);
 				break;
 			case UNIFORM:
@@ -55,24 +52,26 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 		return newIndividuals;
 	}
 
+	// TODO
 	public void mutate(MutationMethod mutationMethod) {
-		switch (mutationMethod) {
-			case LOCAL:
-				this.chromosome = chromosome.mutateLocal();
-				break;
-			case RANDOM:
-				this.chromosome = chromosome.mutateRandom();
-				break;
-			default:
-				throw new IllegalArgumentException(
-						String.format("Unknown mutation method: %s", mutationMethod.toString()));
-		}
+		// switch (mutationMethod) {
+		// 	case LOCAL:
+		// 		this.chromosome = chromosome.mutateLocal();
+		// 		break;
+		// 	case RANDOM:
+		// 		this.chromosome = chromosome.mutateRandom();
+		// 		break;
+		// 	default:
+		// 		throw new IllegalArgumentException(
+		// 				String.format("Unknown mutation method: %s", mutationMethod.toString()));
+		// }
 	}
 
+	// TODO
 	private void setFitness() {
-		int[] fireStations = chromosome.decode();
-		this.cost = DistanceMatrix.calculateCost(fireStations, env.map().getDistanceMatrix());
-		this.fitness = 1.0 / (1.0 + cost);
+		// int[] fireStations = chromosome.decode();
+		// this.cost = DistanceMatrix.calculateCost(fireStations, env.map().getDistanceMatrix());
+		// this.fitness = 1.0 / (1.0 + cost);
 	}
 
 	@Override
@@ -92,9 +91,5 @@ public class Individual<C extends Chromosome<C>> implements Comparable<Individua
 
 	public double getFitness() {
 		return fitness;
-	}
-
-	public int[] getFireStations() {
-		return chromosome.decode();
 	}
 }

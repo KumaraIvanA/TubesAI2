@@ -15,22 +15,27 @@ import com.lollipopga.config.MutationMethod;
  */
 public class CLIParser {
 	private static String helpString = "" +
-			"Usage: fsga [options...] <file>\n" +
+			"Usage:" +
+			"    lollipopga [options...] <file>\n" +
+			"    lollipopga --batch <file> [options...]\n" +
 			"\n" +
-			"Options:\n" +
-			"  -h, --help             Display this help message\n" +
-			"  --chromosome <type>    The chromosome type to use (\"bitstring\" or \"integer\") (default: bitstring)\n" +
-			"  --selection <type>     The selection method to use (\"roulette\" or \"rank\") (default: roulette)\n" +
-			"  --crossover <method>   The crossover method to use (\"one_point\" or \"uniform\") (default: one_point)\n" +
-			"  --mutation <method>    The mutation method to use (\"local\" or \"random\") (default: random)\n" +
-			"  --population <number>  The max population size (default: 100)\n" +
-			"  --generation <number>  The generation amount (default: 100)\n" +
-			"  --pcrossover <number>  The crossover probability (default: 0.8)\n" +
-			"  --pmutation <number>   The mutation probability (default: 0.05)\n" +
-			"  --pelitism <number>    The elitism probability (default: 0.2)\n" +
-			"  --runs <number>        The amount of times the algorithm will run. It'll\n" +
-			"                         use a new seed automatically for each consecutive run\n" +
-			"                         (default: 1)";
+			"Normal Options:\n" +
+			"  -h, --help                 Display this help message\n" +
+			"  --selection <type>         The selection method to use (\"roulette\" or \"rank\") (default: roulette)\n"
+			+
+			"  --crossover <method>       The crossover method to use (\"single\" or \"uniform\") (default: single)\n" +
+			"  --mutation <method>        The mutation method to use (\"local\" or \"random\") (default: random)\n" +
+			"  --population <number>      The max population size (default: 100)\n" +
+			"  --generations <number>     The generation amount (default: 100)\n" +
+			"  --pcrossover <number>      The crossover probability (default: 0.8)\n" +
+			"  --pmutation <number>       The mutation probability (default: 0.05)\n" +
+			"  --pelitism <number>        The elitism percentage (default: 0.2)\n" +
+			"  --runs <number>            The amount of times the algorithm will run. It'll\n" +
+			"                             use a new seed automatically for each consecutive run\n" +
+			"                             (default: 1)\n" +
+			"Batch Run Options:\n" +
+			"  --output-dir <directory>   The output directory to place the automated experiment results (default: \"./results/\")\n" +
+			"  --threads <number>         The amount of threads to use to run automated experiments)";
 
 	/**
 	 * Menampilkan pesan <i>help</i>.
@@ -56,7 +61,7 @@ public class CLIParser {
 		Path filepath = null;
 		ChromosomeType chromosomeType = ChromosomeType.BITSTRING;
 		SelectionMethod selectionMethod = SelectionMethod.ROULETTE;
-		CrossoverMethod crossoverMethod = CrossoverMethod.ONE_POINT;
+		CrossoverMethod crossoverMethod = CrossoverMethod.SINGLE;
 		MutationMethod mutationMethod = MutationMethod.LOCAL;
 		int population = 100;
 		int generations = 100;
@@ -64,17 +69,12 @@ public class CLIParser {
 		double pmutation = 0.05;
 		double pelitism = 0.2;
 		int runs = 1;
+		boolean batchRun = false;
+		String batchOutputDir = "./results";
+		int batchThreads = Runtime.getRuntime().availableProcessors();
 
 		for (int i = 0; i < args.length; i++) {
 			switch (args[i]) {
-				case "--chromosome":
-					try {
-						chromosomeType = ChromosomeType.valueOf(args[i + 1].toUpperCase());
-					} catch (IllegalArgumentException e) {
-						throw new InvalidArgumentException(String.format("Invalid chromosome type: %s", args[i + 1]));
-					}
-					i++;
-					break;
 				case "--selection":
 					try {
 						selectionMethod = SelectionMethod.valueOf(args[i + 1].toUpperCase());
@@ -102,27 +102,25 @@ public class CLIParser {
 				case "--population":
 					try {
 						population = Integer.parseInt(args[i + 1]);
-					} catch (NumberFormatException e) {
-						throw new InvalidArgumentException(String.format(
-								"Invalid population value, must be an integer greater than 0: %s", args[i + 1]));
-					}
 
-					if (population <= 0) {
+						if (population <= 0) {
+							throw new NumberFormatException();
+						}
+					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(String.format(
 								"Invalid population value, must be an integer greater than 0: %s", args[i + 1]));
 					}
 
 					i++;
 					break;
-				case "--generation":
+				case "--generations":
 					try {
 						generations = Integer.parseInt(args[i + 1]);
-					} catch (NumberFormatException e) {
-						throw new InvalidArgumentException(String.format(
-								"Invalid generation value, must be an integer greater than 0: %s", args[i + 1]));
-					}
 
-					if (generations <= 0) {
+						if (generations <= 0) {
+							throw new NumberFormatException();
+						}
+					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(String.format(
 								"Invalid generation value, must be an integer greater than 0: %s", args[i + 1]));
 					}
@@ -132,12 +130,11 @@ public class CLIParser {
 				case "--pcrossover":
 					try {
 						pcrossover = Double.parseDouble(args[i + 1]);
-					} catch (NumberFormatException e) {
-						throw new InvalidArgumentException(String
-								.format("Invalid pcrossover value, must be a number between 0 and 1: %s", args[i + 1]));
-					}
 
-					if (pcrossover < 0 || pcrossover > 1) {
+						if (pcrossover < 0 || pcrossover > 1) {
+							throw new NumberFormatException();
+						}
+					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(String
 								.format("Invalid pcrossover value, must be a number between 0 and 1: %s", args[i + 1]));
 					}
@@ -147,14 +144,13 @@ public class CLIParser {
 				case "--pmutation":
 					try {
 						pmutation = Double.parseDouble(args[i + 1]);
+
+						if (pmutation < 0 || pmutation > 1) {
+							throw new NumberFormatException();
+						}
 					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(String
 								.format("Invalid pmutation value, must be a number between 0 and 1: %s", args[i + 1]));
-					}
-
-					if (pmutation < 0 || pmutation > 1) {
-						throw new InvalidArgumentException(String
-								.format("Invalid pmuation value, must be a number between 0 and 1: %s", args[i + 1]));
 					}
 
 					i++;
@@ -162,14 +158,13 @@ public class CLIParser {
 				case "--pelitism":
 					try {
 						pelitism = Double.parseDouble(args[i + 1]);
+
+						if (pelitism < 0 || pelitism > 1) {
+							throw new NumberFormatException();
+						}
 					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(String
 								.format("Invalid pelitism value, must be a number between 0 and 1: %s", args[i + 1]));
-					}
-
-					if (pelitism < 0 || pelitism > 1) {
-						throw new InvalidArgumentException(String
-								.format("Invalid pelistism value, must be a number between 0 and 1: %s", args[i + 1]));
 					}
 
 					i++;
@@ -177,16 +172,44 @@ public class CLIParser {
 				case "--runs":
 					try {
 						runs = Integer.parseInt(args[i + 1]);
+
+						if (runs <= 0) {
+							throw new NumberFormatException();
+						}
 					} catch (NumberFormatException e) {
 						throw new InvalidArgumentException(
 								String.format("Invalid run value, must be an non-zero integer: %s", args[i + 1]));
 					}
 
-					if (runs <= 0) {
+					i++;
+					break;
+				case "--batch":
+					batchRun = true;
+					break;
+				case "--output-dir":
+					if (i + 1 >= args.length) {
 						throw new InvalidArgumentException(
-								String.format("Invalid run value, must be an non-zero integer: %s", args[i + 1]));
+								String.format("Missing value for option: --output-dir"));
+					}
+					batchOutputDir = args[i + 1];
+					i++;
+					break;
+				case "--threads":
+					if (i + 1 >= args.length) {
+						throw new InvalidArgumentException(
+								String.format("Missing value for option: --threads"));
 					}
 
+					try {
+						batchThreads = Integer.parseInt(args[i + 1]);
+
+						if (batchThreads <= 0) {
+							throw new NumberFormatException();
+						}
+					} catch (NumberFormatException e) {
+						throw new InvalidArgumentException(
+								String.format("Invalid threads value, must be a non-zero integer: %s", args[i + 1]));
+					}
 					i++;
 					break;
 				default:
@@ -228,6 +251,9 @@ public class CLIParser {
 				pmutation,
 				pelitism,
 				runs,
+				batchRun,
+				batchOutputDir,
+				batchThreads,
 				filepath);
 	}
 }
